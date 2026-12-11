@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\mathcal A_q=\\{0,\\dots,q-1\\}$. For a word $w=(w_1,\\dots,w_n)$ over $\\mathcal A_q$, an equality event is an index $i<n$ with $w_i=w_{i+1}$, with label $w_i$; labels are listed in increasing order of $i$, keeping overlapping pairs (so $000$ has labels $0,0$). The word is admissible if each label after the first equals the preceding label plus one modulo $q$ (empty or one-element label lists qualify). Let $a_q(n)$ be the number of admissible words of length $n$, with $a_q(0)=1$, and $S_q(x)=\\sum_{n\\ge1}a_q(n)x^n$. For every integer $q\\ge2$: $S_q(x)=\\frac{qx(1-(q-3)x-(q-1)x^2)}{(1-(q-1)x)(1-(q-2)x-qx^2)}$ in $\\mathbb Q[[x]]$; $a_q(0)=1$, $a_q(1)=q$, $a_q(2)=q^2$; and for all $n\\ge0$, $a_q(n+3)=(2q-3)a_q(n+2)+(-q^2+4q-2)a_q(n+1)-q(q-1)a_q(n)$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n/-- Section 1: the list of labels of the equality events of a word, i.e. the letters\n`w_i` at indices `i < n` with `w_i = w_{i+1}`, listed in increasing order of `i`\n(overlapping pairs retained). -/\ndef eventLabels {α : Type} [DecidableEq α] : List α → List α\n  | a :: b :: t => if a = b then a :: eventLabels (b :: t) else eventLabels (b :: t)\n  | _ => []\n\n/-- Section 1: a word over `𝒜_q = {0,…,q-1}` is admissible if each event label after\nthe first is the preceding label plus one modulo `q`. -/\ndef cycAdmissible (q : ℕ) (l : List (Fin q)) : Prop :=\n  List.IsChain (fun a b : Fin q => b.val = (a.val + 1) % q) (eventLabels l)\n\n/-- Section 1: `a_q(n)`, the number of admissible words of length `n` (with `a_q(0) = 1`). -/\nnoncomputable def aCyc (q n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun w : Fin n → Fin q => cycAdmissible q (List.ofFn w))).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ q : ℕ, 2 ≤ q →\n    aCyc q 0 = 1 ∧ aCyc q 1 = q ∧ aCyc q 2 = q ^ 2 ∧\n    (∀ n : ℕ, (aCyc q (n + 3) : ℤ) =\n        (2 * (q : ℤ) - 3) * aCyc q (n + 2) + (-(q : ℤ) ^ 2 + 4 * q - 2) * aCyc q (n + 1)\n          - (q : ℤ) * ((q : ℤ) - 1) * aCyc q n) ∧\n    (PowerSeries.mk (fun n => if n = 0 then (0 : ℚ) else (aCyc q n : ℚ)) *\n        ((1 - ((q : PowerSeries ℚ) - 1) * PowerSeries.X) *\n          (1 - ((q : PowerSeries ℚ) - 2) * PowerSeries.X - (q : PowerSeries ℚ) * PowerSeries.X ^ 2))\n      = (q : PowerSeries ℚ) * PowerSeries.X *\n          (1 - ((q : PowerSeries ℚ) - 3) * PowerSeries.X - ((q : PowerSeries ℚ) - 1) * PowerSeries.X ^ 2))\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-ad71c7f7dc7ffe8f2c9de081b3f8dd5abb45a2ba",
+  "reading": {
+    "en": {
+      "contribution": "The proof splits words into three states: words with no event, words whose first event label is the successor of the first letter (the first eventful state) and the other eventful words (the second eventful state). When the length grows by one, the eventless count is multiplied by one less than the alphabet size, the count in the first eventful state becomes the previous count in the second eventful state, and the count in the second eventful state becomes the eventless count, plus the first eventful count multiplied by the alphabet size, plus its own previous value multiplied by two less than the alphabet size. Solving this transfer system gives the rational generating function, and the order-three recurrence follows from its denominator.",
+      "credit": "Proved by Haobo Ma and Wenlin Zhang. It extends Fried's repetition-word enumeration (arXiv:2410.07237v3, Theorem 10). The sequences are R. H. Hardin's OEIS A268943/A268944.",
+      "motivation": "Hardin's OEIS arrays A268943/A268944 count words whose equality-event labels must advance cyclically. A uniform formula in the alphabet size settles the conjectured and empirical statements for particular alphabet sizes at once.",
+      "statement": "Let $\\mathcal A_q=\\{0,\\dots,q-1\\}$. For a word $w=(w_1,\\dots,w_n)$ over $\\mathcal A_q$, an equality event is an index $i<n$ with $w_i=w_{i+1}$, with label $w_i$; labels are listed in increasing order of $i$, keeping overlapping pairs (so $000$ has labels $0,0$). The word is admissible if each label after the first equals the preceding label plus one modulo $q$ (empty or one-element label lists qualify). Let $a_q(n)$ be the number of admissible words of length $n$, with $a_q(0)=1$, and $S_q(x)=\\sum_{n\\ge1}a_q(n)x^n$. For every integer $q\\ge2$: $S_q(x)=\\frac{qx(1-(q-3)x-(q-1)x^2)}{(1-(q-1)x)(1-(q-2)x-qx^2)}$ in $\\mathbb Q[[x]]$; $a_q(0)=1$, $a_q(1)=q$, $a_q(2)=q^2$; and for all $n\\ge0$, $a_q(n+3)=(2q-3)a_q(n+2)+(-q^2+4q-2)a_q(n+1)-q(q-1)a_q(n)$.",
+      "title": "Generating function and recurrence for cyclic-successor event words"
+    },
+    "zh": {
+      "contribution": "证明把字分为三种状态:无事件的字、首个事件标签为首字母后继的字(第一个有事件状态)、其余有事件的字(第二个有事件状态)。长度每增加一,无事件计数乘以比字母表大小小一的数,第一个有事件状态的计数变为第二个有事件状态的前一计数,第二个有事件状态的计数变为无事件计数,加上第一个有事件状态的计数乘以字母表大小,再加上其自身前一值乘以比字母表大小小二的数。解此转移系统得到有理生成函数,再由其分母得到三阶递推。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang 证明。它推广了 Fried 的重复字计数(arXiv:2410.07237v3,定理 10)。这些数列由 R. H. Hardin 在 OEIS A268943/A268944 中给出。",
+      "motivation": "Hardin 的 OEIS 数组 A268943/A268944 统计相等事件标签须循环递进的字。关于字母表大小的统一公式可一次性解决各个具体字母表大小的猜想与经验结论。",
+      "statement": "设 $\\mathcal A_q=\\{0,\\dots,q-1\\}$。对 $\\mathcal A_q$ 上的字 $w=(w_1,\\dots,w_n)$,称满足 $w_i=w_{i+1}$ 的下标 $i<n$ 为一个相等事件,其标签为 $w_i$;标签按 $i$ 递增列出,保留重叠的相邻对(例如 $000$ 的标签为 $0,0$)。若除第一个标签外每个标签都等于前一个标签加一再模 $q$,则称该字为可容许字(标签列表为空或仅一个元素时自动满足)。记 $a_q(n)$ 为长度为 $n$ 的可容许字个数,$a_q(0)=1$,并令 $S_q(x)=\\sum_{n\\ge1}a_q(n)x^n$。对每个整数 $q\\ge2$:在 $\\mathbb Q[[x]]$ 中 $S_q(x)=\\frac{qx(1-(q-3)x-(q-1)x^2)}{(1-(q-1)x)(1-(q-2)x-qx^2)}$;$a_q(0)=1$,$a_q(1)=q$,$a_q(2)=q^2$;且对所有 $n\\ge0$,$a_q(n+3)=(2q-3)a_q(n+2)+(-q^2+4q-2)a_q(n+1)-q(q-1)a_q(n)$。",
+      "title": "循环后继型事件字的生成函数与递推"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-075640-C82E-GeneratingFunctionAndRecurrenceForCyclicSuccessorEventWords",
+  "review_scope": {
+    "boundary_cases": "$n=0$ included in the recurrence (uses $a_q(0)=1$). $q=2$ included. The GF has zero constant term.",
+    "correspondence": {
+      "conclusion": "$S_q(x)=\\frac{qx(1-(q-3)x-(q-1)x^2)}{(1-(q-1)x)(1-(q-2)x-qx^2)}$; $a_q(0)=1$, $a_q(1)=q$, $a_q(2)=q^2$; $a_q(n+3)=(2q-3)a_q(n+2)+(-q^2+4q-2)a_q(n+1)-q(q-1)a_q(n)$ for $n\\ge0$.",
+      "correspondence": "`eventLabels` adds `a` exactly when two consecutive letters `a :: b :: t` are equal, in order and keeping overlaps (000 gives [0,0]), which is the source's 'index i<n with w_i=w_{i+1}; its label is w_i ... retaining overlapping pairs'. `cycAdmissible` is `List.IsChain (fun a b => b.val = (a.val+1) % q)`, i.e. each label after the first is the preceding one plus one mod q, and it holds trivially for empty or singleton lists, as in the source. `aCyc q n` counts all `Fin n → Fin q` words, so `aCyc q 0 = 1` is a real statement. The recurrence is in ℤ for every n ≥ 0 with coefficients (2q-3), (-q^2+4q-2), -q(q-1). I spot-checked it at q=2 (gives a(3)=6) and at q=8 (gives 13, -34, -56). The GF is S_q·(1-(q-1)X)(1-(q-2)X-qX^2) = qX(1-(q-3)X-(q-1)X^2) in ℚ[[X]], with the constant term forced to 0. That is equivalent to the quotient form because the denominator has constant coefficient 1. The hypothesis is q ≥ 2, exactly as in the source, and it is not vacuous.",
+      "definitions": "$\\mathcal A_q=\\{0,\\dots,q-1\\}$. For a word $w=(w_1,\\dots,w_n)$ over $\\mathcal A_q$, an equality event is an index $i<n$ with $w_i=w_{i+1}$, with label $w_i$; the labels are listed in increasing order of $i$, overlapping pairs retained. $w$ is admissible if each label after the first equals the preceding label plus one modulo $q$ (empty or singleton label lists qualify). $a_q(n)$ is the number of admissible words of length $n$, $a_q(0)=1$ (empty word). $S_q(x)=\\sum_{n\\ge1}a_q(n)x^n$ as a formal power series.",
+      "hypotheses": "$q\\ge2$.",
+      "reviewer": "site-review-kskNTonXgc0-3Bkl25hNjwl18Nr5l9GG3vSbQkstO8s",
+      "scope": "Original curated target direct-ca4ef6f80e486a0fdc1e28c0 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $\\mathcal A_q=\\{0,\\dots,q-1\\}$. For a word $w=(w_1,\\dots,w_n)$ over $\\mathcal A_q$, an equality event is an index $i<n$ with $w_i=w_{i+1}$, with label $w_i$; labels are listed in increasing order of $i$, keeping overlapping pairs (so $000$ has labels $0,0$). The word is admissible if each label after the first equals the preceding label plus one modulo $q$ (empty or one-element label lists qualify). Let $a_q(n)$ be the number of admissible words of length $n$, with $a_q(0)=1$, and $S_q(x)=\\sum_{n\\ge1}a_q(n)x^n$. For every integer $q\\ge2$: $S_q(x)=\\frac{qx(1-(q-3)x-(q-1)x^2)}{(1-(q-1)x)(1-(q-2)x-qx^2)}$ in $\\mathbb Q[[x]]$; $a_q(0)=1$, $a_q(1)=q$, $a_q(2)=q^2$; and for all $n\\ge0$, $a_q(n+3)=(2q-3)a_q(n+2)+(-q^2+4q-2)a_q(n+1)-q(q-1)a_q(n)$."
+    },
+    "dependencies": "Three-state transfer decomposition ($U$: no event; $A$: first event label is successor of the first letter; $B$: other eventful words) with $U_{n+1}=(q-1)U_n$, $A_{n+1}=B_n$, $B_{n+1}=U_n+qA_n+(q-2)B_n$; formal power series algebra.",
+    "domains": "$q\\in\\mathbb N$, $n\\in\\mathbb N$; words are functions $\\{1..n\\}\\to\\mathcal A_q$; the generating function identity is in $\\mathbb Q[[x]]$; the recurrence is an identity of integers.",
+    "nonvacuity": "Every $q\\ge2$ is allowed; e.g. $q=8$ gives A268943 with values $8,64,504,3928,30344$ (source).",
+    "preparer": "site-publication-ad71c7f7dc7ffe8f2c9de081b3f8dd5abb45a2ba",
+    "reviewer": "site-review-kskNTonXgc0-3Bkl25hNjwl18Nr5l9GG3vSbQkstO8s",
+    "source_sha256": "084371e1ee8d2665b97cd70eb6c3d60a65c6ba85feb4aa5179e363724fe8de80",
+    "target_digest": "90a315ad5959d371ab20318e12e90d82545560c0620cc01495afdd10007e3c3e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 57–66, 33–36",
+    "path": "README.md",
+    "prior_credit": "Proved by Haobo Ma and Wenlin Zhang. It extends Fried's repetition-word enumeration (arXiv:2410.07237v3, Theorem 10). The sequences are R. H. Hardin's OEIS A268943/A268944.",
+    "revision": "ad71c7f7dc7ffe8f2c9de081b3f8dd5abb45a2ba",
+    "sha256": "084371e1ee8d2665b97cd70eb6c3d60a65c6ba85feb4aa5179e363724fe8de80"
+  },
+  "source_digest": "084371e1ee8d2665b97cd70eb6c3d60a65c6ba85feb4aa5179e363724fe8de80",
+  "sources": {
+    "README.md": {
+      "sha256": "084371e1ee8d2665b97cd70eb6c3d60a65c6ba85feb4aa5179e363724fe8de80"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Section 1: the list of labels of the equality events of a word, i.e. the letters\n`w_i` at indices `i < n` with `w_i = w_{i+1}`, listed in increasing order of `i`\n(overlapping pairs retained). -/\ndef eventLabels {α : Type} [DecidableEq α] : List α → List α\n  | a :: b :: t => if a = b then a :: eventLabels (b :: t) else eventLabels (b :: t)\n  | _ => []\n\n/-- Section 1: a word over `𝒜_q = {0,…,q-1}` is admissible if each event label after\nthe first is the preceding label plus one modulo `q`. -/\ndef cycAdmissible (q : ℕ) (l : List (Fin q)) : Prop :=\n  List.IsChain (fun a b : Fin q => b.val = (a.val + 1) % q) (eventLabels l)\n\n/-- Section 1: `a_q(n)`, the number of admissible words of length `n` (with `a_q(0) = 1`). -/\nnoncomputable def aCyc (q n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun w : Fin n → Fin q => cycAdmissible q (List.ofFn w))).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ q : ℕ, 2 ≤ q →\n    aCyc q 0 = 1 ∧ aCyc q 1 = q ∧ aCyc q 2 = q ^ 2 ∧\n    (∀ n : ℕ, (aCyc q (n + 3) : ℤ) =\n        (2 * (q : ℤ) - 3) * aCyc q (n + 2) + (-(q : ℤ) ^ 2 + 4 * q - 2) * aCyc q (n + 1)\n          - (q : ℤ) * ((q : ℤ) - 1) * aCyc q n) ∧\n    (PowerSeries.mk (fun n => if n = 0 then (0 : ℚ) else (aCyc q n : ℚ)) *\n        ((1 - ((q : PowerSeries ℚ) - 1) * PowerSeries.X) *\n          (1 - ((q : PowerSeries ℚ) - 2) * PowerSeries.X - (q : PowerSeries ℚ) * PowerSeries.X ^ 2))\n      = (q : PowerSeries ℚ) * PowerSeries.X *\n          (1 - ((q : PowerSeries ℚ) - 3) * PowerSeries.X - ((q : PowerSeries ℚ) - 1) * PowerSeries.X ^ 2))\n",
+    "state": "preparing",
+    "target_digest": "90a315ad5959d371ab20318e12e90d82545560c0620cc01495afdd10007e3c3e"
+  },
+  "target_id": "proposition"
+}
