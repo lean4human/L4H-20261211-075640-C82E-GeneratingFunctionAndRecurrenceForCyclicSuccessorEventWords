@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-075640-C82E-GeneratingFunctionAndRecurrenceForCyclicSuccessorEventWords",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $\\mathcal A_q=\\{0,\\dots,q-1\\}$. For a word $w=(w_1,\\dots,w_n)$ over $\\mathcal A_q$, an equality event is an index $i<n$ with $w_i=w_{i+1}$, with label $w_i$; labels are listed in increasing order of $i$, keeping overlapping pairs (so $000$ has labels $0,0$). The word is admissible if each label after the first equals the preceding label plus one modulo $q$ (empty or one-element label lists qualify). Let $a_q(n)$ be the number of admissible words of length $n$, with $a_q(0)=1$, and $S_q(x)=\\sum_{n\\ge1}a_q(n)x^n$. For every integer $q\\ge2$: $S_q(x)=\\frac{qx(1-(q-3)x-(q-1)x^2)}{(1-(q-1)x)(1-(q-2)x-qx^2)}$ in $\\mathbb Q[[x]]$; $a_q(0)=1$, $a_q(1)=q$, $a_q(2)=q^2$; and for all $n\\ge0$, $a_q(n+3)=(2q-3)a_q(n+2)+(-q^2+4q-2)a_q(n+1)-q(q-1)a_q(n)$.",
+          "title": "Generating function and recurrence for cyclic-successor event words",
+          "value": "Hardin's OEIS arrays A268943/A268944 count words whose equality-event labels must advance cyclically. A uniform formula in the alphabet size settles the conjectured and empirical statements for particular alphabet sizes at once.\n\nThe proof splits words into three states: words with no event, words whose first event label is the successor of the first letter (the first eventful state) and the other eventful words (the second eventful state). When the length grows by one, the eventless count is multiplied by one less than the alphabet size, the count in the first eventful state becomes the previous count in the second eventful state, and the count in the second eventful state becomes the eventless count, plus the first eventful count multiplied by the alphabet size, plus its own previous value multiplied by two less than the alphabet size. Solving this transfer system gives the rational generating function, and the order-three recurrence follows from its denominator."
+        },
+        "zh": {
+          "statement": "设 $\\mathcal A_q=\\{0,\\dots,q-1\\}$。对 $\\mathcal A_q$ 上的字 $w=(w_1,\\dots,w_n)$,称满足 $w_i=w_{i+1}$ 的下标 $i<n$ 为一个相等事件,其标签为 $w_i$;标签按 $i$ 递增列出,保留重叠的相邻对(例如 $000$ 的标签为 $0,0$)。若除第一个标签外每个标签都等于前一个标签加一再模 $q$,则称该字为可容许字(标签列表为空或仅一个元素时自动满足)。记 $a_q(n)$ 为长度为 $n$ 的可容许字个数,$a_q(0)=1$,并令 $S_q(x)=\\sum_{n\\ge1}a_q(n)x^n$。对每个整数 $q\\ge2$:在 $\\mathbb Q[[x]]$ 中 $S_q(x)=\\frac{qx(1-(q-3)x-(q-1)x^2)}{(1-(q-1)x)(1-(q-2)x-qx^2)}$;$a_q(0)=1$,$a_q(1)=q$,$a_q(2)=q^2$;且对所有 $n\\ge0$,$a_q(n+3)=(2q-3)a_q(n+2)+(-q^2+4q-2)a_q(n+1)-q(q-1)a_q(n)$。",
+          "title": "循环后继型事件字的生成函数与递推",
+          "value": "Hardin 的 OEIS 数组 A268943/A268944 统计相等事件标签须循环递进的字。关于字母表大小的统一公式可一次性解决各个具体字母表大小的猜想与经验结论。\n\n证明把字分为三种状态:无事件的字、首个事件标签为首字母后继的字(第一个有事件状态)、其余有事件的字(第二个有事件状态)。长度每增加一,无事件计数乘以比字母表大小小一的数,第一个有事件状态的计数变为第二个有事件状态的前一计数,第二个有事件状态的计数变为无事件计数,加上第一个有事件状态的计数乘以字母表大小,再加上其自身前一值乘以比字母表大小小二的数。解此转移系统得到有理生成函数,再由其分母得到三阶递推。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 57–66, 33–36",
+        "path": "README.md",
+        "prior_credit": "Proved by Haobo Ma and Wenlin Zhang. It extends Fried's repetition-word enumeration (arXiv:2410.07237v3, Theorem 10). The sequences are R. H. Hardin's OEIS A268943/A268944.",
+        "revision": "ad71c7f7dc7ffe8f2c9de081b3f8dd5abb45a2ba",
+        "sha256": "084371e1ee8d2665b97cd70eb6c3d60a65c6ba85feb4aa5179e363724fe8de80"
+      },
+      "state": "preparing",
+      "target_digest": "90a315ad5959d371ab20318e12e90d82545560c0620cc01495afdd10007e3c3e"
+    }
+  }
 }
