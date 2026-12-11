@@ -24,6 +24,30 @@
           "value": "Hardin 的 OEIS 数组 A268943/A268944 统计相等事件标签须循环递进的字。关于字母表大小的统一公式可一次性解决各个具体字母表大小的猜想与经验结论。\n\n证明把字分为三种状态:无事件的字、首个事件标签为首字母后继的字(第一个有事件状态)、其余有事件的字(第二个有事件状态)。长度每增加一,无事件计数乘以比字母表大小小一的数,第一个有事件状态的计数变为第二个有事件状态的前一计数,第二个有事件状态的计数变为无事件计数,加上第一个有事件状态的计数乘以字母表大小,再加上其自身前一值乘以比字母表大小小二的数。解此转移系统得到有理生成函数,再由其分母得到三阶递推。"
         }
       },
+      "review": {
+        "boundary_cases": "$n=0$ included in the recurrence (uses $a_q(0)=1$). $q=2$ included. The GF has zero constant term.",
+        "correspondence": {
+          "conclusion": "$S_q(x)=\\frac{qx(1-(q-3)x-(q-1)x^2)}{(1-(q-1)x)(1-(q-2)x-qx^2)}$; $a_q(0)=1$, $a_q(1)=q$, $a_q(2)=q^2$; $a_q(n+3)=(2q-3)a_q(n+2)+(-q^2+4q-2)a_q(n+1)-q(q-1)a_q(n)$ for $n\\ge0$.",
+          "correspondence": "`eventLabels` adds `a` exactly when two consecutive letters `a :: b :: t` are equal, in order and keeping overlaps (000 gives [0,0]), which is the source's 'index i<n with w_i=w_{i+1}; its label is w_i ... retaining overlapping pairs'. `cycAdmissible` is `List.IsChain (fun a b => b.val = (a.val+1) % q)`, i.e. each label after the first is the preceding one plus one mod q, and it holds trivially for empty or singleton lists, as in the source. `aCyc q n` counts all `Fin n → Fin q` words, so `aCyc q 0 = 1` is a real statement. The recurrence is in ℤ for every n ≥ 0 with coefficients (2q-3), (-q^2+4q-2), -q(q-1). I spot-checked it at q=2 (gives a(3)=6) and at q=8 (gives 13, -34, -56). The GF is S_q·(1-(q-1)X)(1-(q-2)X-qX^2) = qX(1-(q-3)X-(q-1)X^2) in ℚ[[X]], with the constant term forced to 0. That is equivalent to the quotient form because the denominator has constant coefficient 1. The hypothesis is q ≥ 2, exactly as in the source, and it is not vacuous.",
+          "definitions": "$\\mathcal A_q=\\{0,\\dots,q-1\\}$. For a word $w=(w_1,\\dots,w_n)$ over $\\mathcal A_q$, an equality event is an index $i<n$ with $w_i=w_{i+1}$, with label $w_i$; the labels are listed in increasing order of $i$, overlapping pairs retained. $w$ is admissible if each label after the first equals the preceding label plus one modulo $q$ (empty or singleton label lists qualify). $a_q(n)$ is the number of admissible words of length $n$, $a_q(0)=1$ (empty word). $S_q(x)=\\sum_{n\\ge1}a_q(n)x^n$ as a formal power series.",
+          "hypotheses": "$q\\ge2$.",
+          "reviewer": "site-review-kskNTonXgc0-3Bkl25hNjwl18Nr5l9GG3vSbQkstO8s",
+          "scope": "Original curated target direct-ca4ef6f80e486a0fdc1e28c0 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $\\mathcal A_q=\\{0,\\dots,q-1\\}$. For a word $w=(w_1,\\dots,w_n)$ over $\\mathcal A_q$, an equality event is an index $i<n$ with $w_i=w_{i+1}$, with label $w_i$; labels are listed in increasing order of $i$, keeping overlapping pairs (so $000$ has labels $0,0$). The word is admissible if each label after the first equals the preceding label plus one modulo $q$ (empty or one-element label lists qualify). Let $a_q(n)$ be the number of admissible words of length $n$, with $a_q(0)=1$, and $S_q(x)=\\sum_{n\\ge1}a_q(n)x^n$. For every integer $q\\ge2$: $S_q(x)=\\frac{qx(1-(q-3)x-(q-1)x^2)}{(1-(q-1)x)(1-(q-2)x-qx^2)}$ in $\\mathbb Q[[x]]$; $a_q(0)=1$, $a_q(1)=q$, $a_q(2)=q^2$; and for all $n\\ge0$, $a_q(n+3)=(2q-3)a_q(n+2)+(-q^2+4q-2)a_q(n+1)-q(q-1)a_q(n)$."
+        },
+        "dependencies": "Three-state transfer decomposition ($U$: no event; $A$: first event label is successor of the first letter; $B$: other eventful words) with $U_{n+1}=(q-1)U_n$, $A_{n+1}=B_n$, $B_{n+1}=U_n+qA_n+(q-2)B_n$; formal power series algebra.",
+        "domains": "$q\\in\\mathbb N$, $n\\in\\mathbb N$; words are functions $\\{1..n\\}\\to\\mathcal A_q$; the generating function identity is in $\\mathbb Q[[x]]$; the recurrence is an identity of integers.",
+        "evidence": {
+          "audit_sha256": "5c328cf4d61e14fb47a45b049e5e95fafeb9b7f34a7ffe61ab079ea8be42ca00",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2bbb2df2d62fea20515ee53a26e763bde72e063b1c64b87fa778c3d3a9218d0f"
+        },
+        "nonvacuity": "Every $q\\ge2$ is allowed; e.g. $q=8$ gives A268943 with values $8,64,504,3928,30344$ (source).",
+        "preparer": "site-publication-ad71c7f7dc7ffe8f2c9de081b3f8dd5abb45a2ba",
+        "reviewer": "site-review-kskNTonXgc0-3Bkl25hNjwl18Nr5l9GG3vSbQkstO8s",
+        "source_sha256": "084371e1ee8d2665b97cd70eb6c3d60a65c6ba85feb4aa5179e363724fe8de80",
+        "target_digest": "90a315ad5959d371ab20318e12e90d82545560c0620cc01495afdd10007e3c3e"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "ad71c7f7dc7ffe8f2c9de081b3f8dd5abb45a2ba",
         "sha256": "084371e1ee8d2665b97cd70eb6c3d60a65c6ba85feb4aa5179e363724fe8de80"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "90a315ad5959d371ab20318e12e90d82545560c0620cc01495afdd10007e3c3e"
     }
   }
